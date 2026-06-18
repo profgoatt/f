@@ -1,31 +1,15 @@
-// =========================
-// ELEMENTS
-// =========================
 const button = document.getElementById("surpriseBtn");
 const message = document.getElementById("message");
 const photos = document.querySelector(".side-images");
 const bgm = document.getElementById("bgm");
 
-// safety check (prevents silent crash)
-if (!button) {
-    console.error("Button not found - check HTML id");
-}
-
-// =========================
-// STATE CONTROL (prevents lag/crash)
-// =========================
 let heartsRunning = false;
 let effectsStarted = false;
 
-// =========================
-// CLICK EVENT
-// =========================
 button.addEventListener("click", async () => {
 
-    if (effectsStarted) return; // prevent double trigger
+    if (effectsStarted) return;
     effectsStarted = true;
-
-    console.log("Button clicked - effects starting");
 
     // MUSIC
     if (bgm) {
@@ -33,34 +17,27 @@ button.addEventListener("click", async () => {
         try {
             await bgm.play();
         } catch (e) {
-            console.log("Audio blocked by browser");
+            console.log("Audio blocked");
         }
     }
 
-    // UI REVEAL
+    // UI
     button.style.display = "none";
     message.classList.remove("hidden");
 
-    if (photos) {
-        photos.classList.add("show");
-    }
+    // IMPORTANT FIX: SHOW IMAGES
+    photos.classList.add("show");
 
-    // START EFFECTS
     startHearts();
     startConfetti();
     typeWriter();
 });
 
-// =========================
-// HEART SYSTEM (SAFE)
-// =========================
 function startHearts() {
-
     if (heartsRunning) return;
     heartsRunning = true;
 
     const interval = setInterval(() => {
-
         const heart = document.createElement("div");
         heart.innerHTML = "❤️";
         heart.classList.add("heart");
@@ -71,24 +48,16 @@ function startHearts() {
         document.body.appendChild(heart);
 
         setTimeout(() => heart.remove(), 6000);
-
     }, 300);
 
-    // AUTO STOP (prevents lag/crash)
     setTimeout(() => {
         clearInterval(interval);
         heartsRunning = false;
-        console.log("Hearts stopped");
     }, 10000);
 }
 
-// =========================
-// CONFETTI (ONE TIME)
-// =========================
 function startConfetti() {
-
     for (let i = 0; i < 70; i++) {
-
         const piece = document.createElement("div");
         piece.classList.add("confetti");
 
@@ -101,13 +70,8 @@ function startConfetti() {
     }
 }
 
-// =========================
-// TYPEWRITER EFFECT
-// =========================
 function typeWriter() {
-
     const title = document.querySelector("#message h1");
-
     if (!title) return;
 
     const text = title.textContent;
@@ -116,13 +80,9 @@ function typeWriter() {
     let i = 0;
 
     const typing = setInterval(() => {
-
         title.textContent += text.charAt(i);
         i++;
 
-        if (i >= text.length) {
-            clearInterval(typing);
-        }
-
+        if (i >= text.length) clearInterval(typing);
     }, 80);
 }
