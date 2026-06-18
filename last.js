@@ -1,66 +1,94 @@
+// =========================
+// ELEMENTS
+// =========================
 const button = document.getElementById("surpriseBtn");
 const message = document.getElementById("message");
 const photos = document.querySelector(".side-images");
 const bgm = document.getElementById("bgm");
 
-// CONTROL FLAGS (IMPORTANT)
-let heartsRunning = false;
-let confettiRunning = false;
+// safety check (prevents silent crash)
+if (!button) {
+    console.error("Button not found - check HTML id");
+}
 
-/* CLICK EVENT */
+// =========================
+// STATE CONTROL (prevents lag/crash)
+// =========================
+let heartsRunning = false;
+let effectsStarted = false;
+
+// =========================
+// CLICK EVENT
+// =========================
 button.addEventListener("click", async () => {
 
-    // prevent double trigger crash
-    if (heartsRunning) return;
+    if (effectsStarted) return; // prevent double trigger
+    effectsStarted = true;
 
-    // AUDIO SAFE PLAY
+    console.log("Button clicked - effects starting");
+
+    // MUSIC
     if (bgm) {
         bgm.volume = 0.4;
         try {
             await bgm.play();
         } catch (e) {
-            console.log("Audio blocked");
+            console.log("Audio blocked by browser");
         }
     }
 
+    // UI REVEAL
     button.style.display = "none";
     message.classList.remove("hidden");
-    photos.classList.remove("hidden");
 
-    startEffects();
+    if (photos) {
+        photos.classList.add("show");
+    }
+
+    // START EFFECTS
+    startHearts();
+    startConfetti();
+    typeWriter();
 });
 
-/* HEARTS (SAFE LOOP) */
+// =========================
+// HEART SYSTEM (SAFE)
+// =========================
 function startHearts() {
+
+    if (heartsRunning) return;
     heartsRunning = true;
 
-    const heartInterval = setInterval(() => {
+    const interval = setInterval(() => {
+
         const heart = document.createElement("div");
         heart.innerHTML = "❤️";
         heart.classList.add("heart");
 
         heart.style.left = Math.random() * window.innerWidth + "px";
-        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        heart.style.fontSize = (20 + Math.random() * 25) + "px";
 
         document.body.appendChild(heart);
 
-        setTimeout(() => heart.remove(), 5000);
+        setTimeout(() => heart.remove(), 6000);
 
-    }, 400);
+    }, 300);
 
-    // auto-stop after 12 seconds (prevents lag)
+    // AUTO STOP (prevents lag/crash)
     setTimeout(() => {
-        clearInterval(heartInterval);
+        clearInterval(interval);
         heartsRunning = false;
-    }, 12000);
+        console.log("Hearts stopped");
+    }, 10000);
 }
 
-/* CONFETTI (ONE TIME ONLY) */
+// =========================
+// CONFETTI (ONE TIME)
+// =========================
 function startConfetti() {
-    if (confettiRunning) return;
-    confettiRunning = true;
 
-    for (let i = 0; i < 60; i++) {
+    for (let i = 0; i < 70; i++) {
+
         const piece = document.createElement("div");
         piece.classList.add("confetti");
 
@@ -73,26 +101,28 @@ function startConfetti() {
     }
 }
 
-/* MASTER EFFECT START */
-function startEffects() {
-    startHearts();
-    startConfetti();
-    typeWriter();
-}
-
-/* TYPEWRITER SAFE */
+// =========================
+// TYPEWRITER EFFECT
+// =========================
 function typeWriter() {
-    const title = document.querySelector("#message h1");
-    const text = title.textContent;
 
+    const title = document.querySelector("#message h1");
+
+    if (!title) return;
+
+    const text = title.textContent;
     title.textContent = "";
 
     let i = 0;
 
     const typing = setInterval(() => {
+
         title.textContent += text.charAt(i);
         i++;
 
-        if (i >= text.length) clearInterval(typing);
+        if (i >= text.length) {
+            clearInterval(typing);
+        }
+
     }, 80);
 }
