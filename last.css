@@ -14,7 +14,7 @@ body{
     overflow:hidden;
 }
 
-/* MAIN LAYER */
+/* MAIN CONTAINER */
 .container{
     text-align:center;
     padding:20px;
@@ -22,9 +22,7 @@ body{
     z-index:10;
 }
 
-/* =========================
-   BUTTON
-   ========================= */
+/* BUTTON */
 #surpriseBtn{
     padding:18px 40px;
     font-size:24px;
@@ -32,7 +30,6 @@ body{
     border-radius:50px;
     cursor:pointer;
     transition:.3s;
-
     position:relative;
     z-index:20;
 }
@@ -41,9 +38,7 @@ body{
     transform:scale(1.05);
 }
 
-/* =========================
-   MESSAGE
-   ========================= */
+/* MESSAGE */
 .hidden{
     display:none;
 }
@@ -56,14 +51,12 @@ body{
     padding:40px;
     border-radius:25px;
     box-shadow:0 0 40px rgba(255,255,255,.3);
+    margin-top:20px;
 }
 
 #message h1{
     font-size:3.5rem;
-    text-shadow:
-        0 0 10px #fff,
-        0 0 20px #ff69b4,
-        0 0 40px #ff69b4;
+    text-shadow:0 0 10px #fff,0 0 20px #ff69b4,0 0 40px #ff69b4;
     margin-bottom:20px;
 }
 
@@ -72,9 +65,7 @@ body{
     to{transform:scale(1);opacity:1;}
 }
 
-/* =========================
-   HEARTS
-   ========================= */
+/* HEARTS */
 .heart{
     position:fixed;
     bottom:-50px;
@@ -88,9 +79,7 @@ body{
     100%{transform:translateY(-120vh);opacity:0;}
 }
 
-/* =========================
-   CONFETTI
-   ========================= */
+/* CONFETTI */
 .confetti{
     position:fixed;
     top:-20px;
@@ -107,21 +96,18 @@ body{
     to{transform:translateY(110vh) rotate(720deg);}
 }
 
-/* =========================
-   SIDE IMAGES (FIXED LAYER)
-   ========================= */
+/* SIDE IMAGES */
 .side-images{
     position:fixed;
     top:0;
     left:0;
     width:100vw;
     height:100vh;
-
     pointer-events:none;
     z-index:1;
 }
 
-/* image style */
+/* images */
 .side-img{
     width:220px;
     height:300px;
@@ -129,15 +115,14 @@ body{
     border-radius:20px;
     box-shadow:0 0 30px rgba(255,255,255,0.4);
 
-    opacity:0;
-    transition:1s ease;
-
     position:fixed;
     top:50%;
     transform:translateY(-50%) scale(0.8);
+    opacity:0;
+    transition:1s ease;
 }
 
-/* left / right placement */
+/* positions */
 .side-img.left{
     left:40px;
 }
@@ -146,7 +131,7 @@ body{
     right:40px;
 }
 
-/* show animation */
+/* SHOW STATE */
 .side-images.show .side-img{
     opacity:1;
     transform:translateY(-50%) scale(1);
